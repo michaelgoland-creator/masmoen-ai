@@ -53,8 +53,8 @@ def login_page() -> bool:
         <style>
         [data-testid="stAppViewContainer"]{background:radial-gradient(circle at 12% 12%,rgba(255,193,92,.28),transparent 24rem),radial-gradient(circle at 88% 82%,rgba(229,107,56,.15),transparent 28rem),linear-gradient(145deg,#fffaf2,#f3ead7)}
         [data-testid="stHeader"],[data-testid="stToolbar"]{background:transparent} [data-testid="stSidebar"]{display:none} #MainMenu,footer{visibility:hidden}
-        .block-container{max-width:1180px!important;padding-top:7vh!important;padding-bottom:4vh!important}
-        .premium-login{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);align-items:center;gap:48px;min-height:78vh}
+        .block-container{max-width:1180px!important;padding-top:0!important;padding-bottom:0!important;height:calc(100vh - 55px)!important}
+        .premium-login{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);align-items:center;gap:48px;height:calc(100vh - 55px)!important;min-height:520px}
         .premium-story{padding:20px 10px}.premium-brand{display:flex;align-items:center;gap:14px;margin-bottom:48px}.premium-logo{width:68px;height:68px;border-radius:21px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,#f7b94b,#df6637);box-shadow:0 18px 38px rgba(174,88,42,.24);animation:premiumFloat 4s ease-in-out infinite}.premium-name{font-size:22px;font-weight:900}.premium-kicker{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#a66038;margin-top:3px}.premium-story h1{font-family:"Fredoka",sans-serif;font-size:clamp(44px,5.2vw,72px);line-height:.96;letter-spacing:-3px;margin:0}.premium-story h1 span{color:#dd6638}.premium-story p{max-width:520px;color:#77695e;font-size:15px;line-height:1.75;margin:22px 0}.premium-pills{display:flex;flex-wrap:wrap;gap:9px}.premium-pill{padding:10px 12px;border:1px solid rgba(99,77,53,.12);border-radius:999px;background:rgba(255,255,255,.58);font-size:11px;font-weight:900;box-shadow:0 10px 30px rgba(81,58,38,.06);animation:pillRise .7s both}.premium-pill:nth-child(2){animation-delay:.12s}.premium-pill:nth-child(3){animation-delay:.24s}
         @keyframes premiumFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}@keyframes pillRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
         [data-testid="stVerticalBlockBorderWrapper"]{border-radius:28px!important;border:1px solid rgba(84,62,43,.11)!important;background:rgba(255,253,248,.86)!important;box-shadow:0 30px 80px rgba(74,52,34,.16)!important;padding:30px!important;backdrop-filter:blur(24px);animation:cardIn .75s cubic-bezier(.2,.8,.2,1) both}@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
@@ -71,14 +71,37 @@ def login_page() -> bool:
     st.markdown('<div class="premium-login">', unsafe_allow_html=True)
     left, right = st.columns([1.08, .92], gap="large")
     with left:
-        st.markdown(
-            '<div class="premium-story"><div class="premium-brand"><div class="premium-logo">☕</div>'
-            '<div><div class="premium-name">MasMoen AI</div><div class="premium-kicker">Premium Workspace</div></div></div>'
-            '<h1>Kedai lebih rapi,<br><span>hasil lebih untung.</span></h1>'
-            '<p>Kasir cepat, laporan jelas, stok terpantau, dan rekomendasi untung yang ramah untuk pemilik warung awam.</p>'
-            '<div class="premium-pills"><span class="premium-pill">⚡ Kasir super cepat</span><span class="premium-pill">🤖 Konsultan untung</span><span class="premium-pill">📊 Laporan otomatis</span></div></div>',
-            unsafe_allow_html=True,
-        )
+        game_html = r"""
+        <style>
+        *{box-sizing:border-box}.play{height:420px;width:100%;position:relative;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#2f2118;overflow:hidden}
+        .brand{display:flex;align-items:center;gap:14px}.logo{width:68px;height:68px;border-radius:21px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,#f7b94b,#df6637);box-shadow:0 18px 38px rgba(174,88,42,.24);animation:float 3.8s ease-in-out infinite}.name{font-size:22px;font-weight:900}.kicker{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#a66038;margin-top:3px}
+        @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+        .title{font-size:clamp(42px,4.6vw,68px);line-height:.94;letter-spacing:-3px;margin:28px 0 12px;font-weight:900}.title span{color:#dd6638}.copy{max-width:490px;color:#77695e;font-size:14px;line-height:1.6;margin:0 0 14px}
+        .pills{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:8px 10px;border:1px solid rgba(99,77,53,.12);border-radius:999px;background:rgba(255,255,255,.58);font-size:10px;font-weight:900;animation:pillIn .7s both}.pill:nth-child(2){animation-delay:.12s}.pill:nth-child(3){animation-delay:.24s}@keyframes pillIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+        .arena{position:absolute;right:-12px;bottom:-8px;width:210px;height:150px;border-radius:28px;border:1px solid rgba(229,107,56,.12);background:rgba(255,255,255,.34);backdrop-filter:blur(8px);overflow:hidden;box-shadow:0 20px 44px rgba(174,88,42,.10)}
+        .arenaTop{position:absolute;left:12px;top:9px;font-size:10px;font-weight:900;color:#a66038}.score{float:right;margin-left:52px;color:#dc6038}.cup{position:absolute;width:46px;height:46px;border:0;border-radius:16px;background:linear-gradient(145deg,#fff,#f6d89c);box-shadow:0 8px 18px rgba(120,78,38,.14);font-size:25px;cursor:pointer;transition:transform .12s}.cup:active{transform:scale(.78)}.cup.pop{animation:pop .28s ease-out}@keyframes pop{50%{transform:scale(1.25) rotate(8deg)}}
+        .spark{position:absolute;pointer-events:none;font-size:13px;font-weight:900;color:#dc6038;animation:spark .7s forwards}@keyframes spark{to{transform:translateY(-28px) scale(.8);opacity:0}}
+        @media(max-width:820px){.play{height:360px}.title{font-size:38px;letter-spacing:-2px;margin-top:18px}.arena{width:170px;height:118px}.copy{max-width:350px}}
+        @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+        </style>
+        <div class="play">
+          <div class="brand"><div class="logo">☕</div><div><div class="name">MasMoen AI</div><div class="kicker">Premium Workspace</div></div></div>
+          <h1 class="title">Kedai lebih rapi,<br><span>hasil lebih untung.</span></h1>
+          <p class="copy">Kasir cepat, laporan jelas, stok terpantau, dan rekomendasi untung yang ramah untuk pemilik warung awam.</p>
+          <div class="pills"><span class="pill">⚡ Kasir super cepat</span><span class="pill">🤖 Konsultan untung</span><span class="pill">📊 Laporan otomatis</span></div>
+          <div class="arena" id="arena"><div class="arenaTop">Coba tangkap cangkir! <span class="score" id="score">0 ☕</span></div></div>
+        </div>
+        <script>
+          const arena=document.getElementById('arena'),score=document.getElementById('score');let points=0;
+          function place(cup){const maxX=Math.max(8,arena.clientWidth-54),maxY=Math.max(42,arena.clientHeight-54);cup.style.left=(8+Math.random()*maxX)+'px';cup.style.top=(38+Math.random()*Math.max(8,maxY-38))+'px'}
+          function addCup(){const cup=document.createElement('button');cup.className='cup';cup.textContent=Math.random()>.5?'☕':'🧊';arena.appendChild(cup);place(cup);
+            cup.onclick=(event)=>{points++;score.textContent=points+' ☕';cup.classList.remove('pop');void cup.offsetWidth;cup.classList.add('pop');const r=cup.getBoundingClientRect(),a=arena.getBoundingClientRect();const spark=document.createElement('span');spark.className='spark';spark.textContent='+1 Untung';spark.style.left=(r.left-a.left+10)+'px';spark.style.top=(r.top-a.top)+'px';arena.appendChild(spark);setTimeout(()=>spark.remove(),700);place(cup)}
+            cup.onmousemove=(event)=>{if(Math.random()>.82){place(cup)}}
+          }
+          for(let i=0;i<3;i++)addCup();
+        </script>
+        """
+        components.html(game_html, height=420, scrolling=False)
     with right:
         with st.container(border=True):
             st.markdown(
