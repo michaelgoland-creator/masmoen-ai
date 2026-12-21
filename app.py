@@ -56,8 +56,8 @@ def login_page() -> bool:
         .block-container{max-width:1180px!important;padding:18px 24px 12px!important;height:calc(100vh - 55px)!important;min-height:520px!important;display:flex!important;align-items:center!important}
         .block-container > div:first-child{width:100%!important}
         [data-testid="stHorizontalBlock"]{width:100%!important;align-items:center!important;gap:48px!important;flex-wrap:nowrap!important}
-        [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(1){flex:58 1 58%!important;width:58%!important;min-width:0!important}
-        [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2){flex:42 1 42%!important;width:42%!important;min-width:340px!important}
+        [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(1){flex:62 1 62%!important;width:62%!important;min-width:0!important}
+        [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2){flex:38 1 38%!important;width:38%!important;min-width:340px!important}
         .premium-story{padding:20px 10px}.premium-brand{display:flex;align-items:center;gap:14px;margin-bottom:48px}.premium-logo{width:68px;height:68px;border-radius:21px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,#f7b94b,#df6637);box-shadow:0 18px 38px rgba(174,88,42,.24);animation:premiumFloat 4s ease-in-out infinite}.premium-name{font-size:22px;font-weight:900}.premium-kicker{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#a66038;margin-top:3px}.premium-story h1{font-family:"Fredoka",sans-serif;font-size:clamp(44px,5.2vw,72px);line-height:.96;letter-spacing:-3px;margin:0}.premium-story h1 span{color:#dd6638}.premium-story p{max-width:520px;color:#77695e;font-size:15px;line-height:1.75;margin:22px 0}.premium-pills{display:flex;flex-wrap:wrap;gap:9px}.premium-pill{padding:10px 12px;border:1px solid rgba(99,77,53,.12);border-radius:999px;background:rgba(255,255,255,.58);font-size:11px;font-weight:900;box-shadow:0 10px 30px rgba(81,58,38,.06);animation:pillRise .7s both}.premium-pill:nth-child(2){animation-delay:.12s}.premium-pill:nth-child(3){animation-delay:.24s}
         @keyframes premiumFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}@keyframes pillRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
         [data-testid="stVerticalBlockBorderWrapper"]{width:100%!important;max-width:440px!important;margin-left:auto!important;border-radius:24px!important;border:1px solid rgba(84,62,43,.11)!important;background:rgba(255,253,248,.86)!important;box-shadow:0 24px 64px rgba(74,52,34,.14)!important;padding:22px 24px!important;backdrop-filter:blur(24px);animation:cardIn .75s cubic-bezier(.2,.8,.2,1) both}@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
@@ -69,8 +69,8 @@ def login_page() -> bool:
         @media(max-height:780px){.block-container{padding-top:8px!important;padding-bottom:8px!important}[data-testid="stVerticalBlockBorderWrapper"]{padding:18px 22px!important}[data-testid="stTextInput"] input{height:42px!important}[data-testid="stButton"] button{height:44px!important}}
         @media(max-width:1100px){
           [data-testid="stHorizontalBlock"]{gap:20px!important}
-          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(1){flex:54 1 54%!important;width:54%!important}
-          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2){flex:46 1 46%!important;width:46%!important;min-width:300px!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(1){flex:58 1 58%!important;width:58%!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2){flex:42 1 42%!important;width:42%!important;min-width:300px!important}
           .block-container{max-width:980px!important;padding-left:18px!important;padding-right:18px!important}
         }
         @media(max-width:820px){
@@ -95,12 +95,12 @@ def login_page() -> bool:
         story_html = r"""
         <style>
         *{box-sizing:border-box}.story{height:365px;width:100%;position:relative;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#2f2118;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-        .brand{display:flex;align-items:center;gap:16px}.logo{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:40px;background:linear-gradient(145deg,#f7b94b,#df6637);box-shadow:0 18px 38px rgba(174,88,42,.24);animation:float 3.8s ease-in-out infinite}.name{font-size:24px;font-weight:900}.kicker{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#a66038;margin-top:3px}
+        .brand{display:flex;align-items:center;gap:18px}.logo{width:82px;height:82px;border-radius:24px;display:grid;place-items:center;font-size:46px;background:linear-gradient(145deg,#f7b94b,#df6637);box-shadow:0 20px 42px rgba(174,88,42,.28);animation:float 3.8s ease-in-out infinite}.name{font-size:28px;font-weight:900}.kicker{font-size:12px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:#a66038;margin-top:4px}
         @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
-        .title{font-size:clamp(48px,5vw,72px);line-height:.94;letter-spacing:-4px;margin:34px 0 16px;font-weight:900}.title span{color:#dd6638}.copy{max-width:520px;color:#77695e;font-size:15px;line-height:1.65;margin:0 0 18px}
-        .pills{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:9px 11px;border:1px solid rgba(99,77,53,.12);border-radius:999px;background:rgba(255,255,255,.58);font-size:10.5px;font-weight:900;white-space:nowrap;animation:pillIn .7s both}.pill:nth-child(2){animation-delay:.12s}.pill:nth-child(3){animation-delay:.24s}@keyframes pillIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+        .title{font-size:clamp(58px,5.8vw,82px);line-height:.92;letter-spacing:-5px;margin:38px 0 18px;font-weight:900}.title span{color:#dd6638}.copy{max-width:590px;color:#77695e;font-size:17px;line-height:1.65;margin:0 0 20px}
+        .pills{display:flex;gap:9px;flex-wrap:wrap}.pill{padding:10px 13px;border:1px solid rgba(99,77,53,.12);border-radius:999px;background:rgba(255,255,255,.58);font-size:11.5px;font-weight:900;white-space:nowrap;animation:pillIn .7s both}.pill:nth-child(2){animation-delay:.12s}.pill:nth-child(3){animation-delay:.24s}@keyframes pillIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
         @media(max-width:820px){
-          .story{height:auto;min-height:280px}.brand{justify-content:flex-start}.title{font-size:42px;letter-spacing:-2px;margin:20px 0 12px}.copy{max-width:520px;font-size:13px}.pills{gap:6px}.pill{padding:7px 9px;font-size:9px}
+          .story{height:auto;min-height:300px}.brand{justify-content:flex-start}.logo{width:72px;height:72px;font-size:40px}.name{font-size:24px}.title{font-size:48px;letter-spacing:-3px;margin:22px 0 14px}.copy{max-width:520px;font-size:14px}.pills{gap:7px}.pill{padding:8px 10px;font-size:10px}
         }
         @media(max-width:420px){
           .story{min-height:260px}.brand{transform:scale(.92);transform-origin:left top}.title{font-size:36px;margin-top:12px}.copy{max-width:330px;font-size:12px}.pills{max-width:310px;flex-wrap:wrap}.logo{width:60px;height:60px;font-size:34px}.name{font-size:20px}
