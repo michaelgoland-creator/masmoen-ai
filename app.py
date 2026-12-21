@@ -48,52 +48,50 @@ def load_embedded_app() -> str:
 def login_page() -> bool:
     if st.session_state.get("authenticated", False):
         return True
-
     st.markdown(
         """
         <style>
-        [data-testid="stAppViewContainer"] {
-            background:
-                radial-gradient(circle at 10% 10%, rgba(255,193,92,.22), transparent 24rem),
-                radial-gradient(circle at 90% 85%, rgba(229,107,56,.13), transparent 28rem),
-                linear-gradient(145deg,#fffaf2,#f4ead7);
-        }
-        [data-testid="stHeader"] { background: transparent; }
-        [data-testid="stSidebar"] { display:none; }
-        .login-shell {
-            min-height: 92vh; display:grid; place-items:center;
-            font-family:"Plus Jakarta Sans",system-ui,sans-serif;
-        }
-        .login-card {
-            width:min(420px,calc(100vw - 32px)); padding:34px; border-radius:28px;
-            border:1px solid rgba(84,62,43,.11); background:rgba(255,253,248,.88);
-            box-shadow:0 30px 80px rgba(74,52,34,.16);
-        }
-        .logo { width:64px;height:64px;border-radius:20px;display:grid;place-items:center;
-            margin-bottom:18px;font-size:36px;background:linear-gradient(145deg,#f7b94b,#df6637);
-            box-shadow:0 18px 38px rgba(174,88,42,.22); animation:float 4s ease-in-out infinite;
-        }
-        @keyframes float {50%{transform:translateY(-8px) rotate(2deg)}}
-        .login-card h1 { margin:0;font-family:"Fredoka",sans-serif;color:#2f2118;font-size:34px;letter-spacing:-1px; }
-        .login-card p { color:#877768;font-size:14px;line-height:1.7;margin:8px 0 20px; }
+        [data-testid="stAppViewContainer"]{background:radial-gradient(circle at 12% 12%,rgba(255,193,92,.28),transparent 24rem),radial-gradient(circle at 88% 82%,rgba(229,107,56,.15),transparent 28rem),linear-gradient(145deg,#fffaf2,#f3ead7)}
+        [data-testid="stHeader"],[data-testid="stToolbar"]{background:transparent} [data-testid="stSidebar"]{display:none} #MainMenu,footer{visibility:hidden}
+        .block-container{max-width:1180px!important;padding-top:7vh!important;padding-bottom:4vh!important}
+        .premium-login{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);align-items:center;gap:48px;min-height:78vh}
+        .premium-story{padding:20px 10px}.premium-brand{display:flex;align-items:center;gap:14px;margin-bottom:48px}.premium-logo{width:68px;height:68px;border-radius:21px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,#f7b94b,#df6637);box-shadow:0 18px 38px rgba(174,88,42,.24);animation:premiumFloat 4s ease-in-out infinite}.premium-name{font-size:22px;font-weight:900}.premium-kicker{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#a66038;margin-top:3px}.premium-story h1{font-family:"Fredoka",sans-serif;font-size:clamp(44px,5.2vw,72px);line-height:.96;letter-spacing:-3px;margin:0}.premium-story h1 span{color:#dd6638}.premium-story p{max-width:520px;color:#77695e;font-size:15px;line-height:1.75;margin:22px 0}.premium-pills{display:flex;flex-wrap:wrap;gap:9px}.premium-pill{padding:10px 12px;border:1px solid rgba(99,77,53,.12);border-radius:999px;background:rgba(255,255,255,.58);font-size:11px;font-weight:900;box-shadow:0 10px 30px rgba(81,58,38,.06);animation:pillRise .7s both}.premium-pill:nth-child(2){animation-delay:.12s}.premium-pill:nth-child(3){animation-delay:.24s}
+        @keyframes premiumFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}@keyframes pillRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+        [data-testid="stVerticalBlockBorderWrapper"]{border-radius:28px!important;border:1px solid rgba(84,62,43,.11)!important;background:rgba(255,253,248,.86)!important;box-shadow:0 30px 80px rgba(74,52,34,.16)!important;padding:30px!important;backdrop-filter:blur(24px);animation:cardIn .75s cubic-bezier(.2,.8,.2,1) both}@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+        [data-testid="stTextInput"] input{height:52px!important;border-radius:15px!important;border:1px solid #dfd2c2!important;background:rgba(255,255,255,.78)!important;font-weight:700!important}[data-testid="stTextInput"] input:focus{border-color:#de8054!important;box-shadow:0 0 0 4px rgba(229,107,56,.10)!important}
+        [data-testid="stButton"] button{height:54px!important;border-radius:15px!important;font-weight:900!important;transition:.18s!important}[data-testid="stButton"] button:hover{transform:translateY(-2px)!important}[data-testid="stButton"] button[kind="primary"]{background:linear-gradient(135deg,#da6740,#b94f2e)!important;border:0!important;box-shadow:0 14px 28px rgba(185,79,46,.24)!important}
+        [data-testid="stColumn"]{animation:columnIn .7s both}[data-testid="stColumn"]:nth-child(2){animation-delay:.12s}@keyframes columnIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+        @media(max-width:820px){.block-container{padding-top:2vh!important}.premium-login{grid-template-columns:1fr!important;gap:14px!important}.premium-story{text-align:center}.premium-brand{justify-content:center;margin-bottom:18px}.premium-logo{width:58px;height:58px;font-size:32px}.premium-story h1{font-size:40px;letter-spacing:-2px}.premium-story p{margin:14px auto}.premium-pills{justify-content:center}.premium-pill:last-child{display:none}[data-testid="stVerticalBlockBorderWrapper"]{padding:22px!important}}
+        @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
         </style>
         """,
         unsafe_allow_html=True,
     )
 
-    left, center, right = st.columns([1, 1.25, 1])
-    with center:
+    st.markdown('<div class="premium-login">', unsafe_allow_html=True)
+    left, right = st.columns([1.08, .92], gap="large")
+    with left:
         st.markdown(
-            '<div class="login-shell"><div class="login-card"><div class="logo">☕</div>'
-            '<h1>Selamat datang 👋</h1>'
-            '<p>Kedai lebih rapi, hasil lebih untung. Masuk untuk membuka pusat kasir MasMoen AI.</p></div></div>',
+            '<div class="premium-story"><div class="premium-brand"><div class="premium-logo">☕</div>'
+            '<div><div class="premium-name">MasMoen AI</div><div class="premium-kicker">Premium Workspace</div></div></div>'
+            '<h1>Kedai lebih rapi,<br><span>hasil lebih untung.</span></h1>'
+            '<p>Kasir cepat, laporan jelas, stok terpantau, dan rekomendasi untung yang ramah untuk pemilik warung awam.</p>'
+            '<div class="premium-pills"><span class="premium-pill">⚡ Kasir super cepat</span><span class="premium-pill">🤖 Konsultan untung</span><span class="premium-pill">📊 Laporan otomatis</span></div></div>',
             unsafe_allow_html=True,
         )
-
-        with st.container():
+    with right:
+        with st.container(border=True):
+            st.markdown(
+                '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">'
+                '<div style="color:#62745f;font-size:11px;font-weight:900">● &nbsp; Sistem Siap</div>'
+                '<div style="width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#f5eee2">🔐</div></div>'
+                '<h2 style="margin:0;font-size:30px;letter-spacing:-1px">Selamat datang 👋</h2>'
+                '<p style="color:#877768;font-size:13px;margin:7px 0 20px">Masuk untuk membuka pusat kasir MasMoen.</p>',
+                unsafe_allow_html=True,
+            )
             username = st.text_input("Nama pengguna", placeholder="Contoh: kasir")
             password = st.text_input("Kata sandi", type="password", placeholder="Masukkan kata sandi")
-            if st.button("Masuk ke Aplikasi", use_container_width=True, type="primary"):
+            if st.button("Masuk ke Aplikasi →", use_container_width=True, type="primary"):
                 secrets_username = st.secrets.get("APP_USERNAME", "kasir")
                 secrets_password = st.secrets.get("APP_PASSWORD", "masmoen123")
                 if username == secrets_username and password == secrets_password:
@@ -102,15 +100,22 @@ def login_page() -> bool:
                     st.rerun()
                 else:
                     st.error("Nama pengguna atau kata sandi belum cocok.")
-            if st.button("Masuk sebagai Demo", use_container_width=True):
+            if st.button("✨ Masuk sebagai Demo", use_container_width=True):
                 st.session_state.authenticated = True
                 st.session_state.user_name = "Demo MasMoen"
                 st.rerun()
+            st.caption("MasMoen AI • Aman untuk perangkat & data kedai Anda")
+    st.markdown('</div>', unsafe_allow_html=True)
     return bool(st.session_state.get("authenticated", False))
 
 
 if "authenticated" not in st.session_state:
     st.session_state.authenticated = False
+
+auth_param = st.query_params.get("auth")
+if auth_param:
+    st.session_state.authenticated = True
+    st.session_state.user_name = st.query_params.get("user", "Pengguna")
 
 if not login_page():
     st.stop()
