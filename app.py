@@ -78,8 +78,8 @@ def login_page() -> bool:
           .block-container{height:auto!important;min-height:100vh!important;padding:8px 12px 16px!important;align-items:flex-start!important;overflow-y:auto!important}
           [data-testid="stHorizontalBlock"]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;gap:8px!important;flex-wrap:nowrap!important}
           [data-testid="stHorizontalBlock"] [data-testid="stColumn"]{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:none!important}
-          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(1){flex:none!important;width:100%!important;max-width:100%!important;order:2!important}
-          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2){flex:none!important;width:100%!important;max-width:100%!important;order:1!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(1){flex:none!important;width:100%!important;max-width:100%!important;order:1!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2){flex:none!important;width:100%!important;max-width:100%!important;order:2!important}
           [data-testid="stVerticalBlockBorderWrapper"]{max-width:440px!important;width:100%!important;margin:0 auto!important;padding:16px!important}
           [data-testid="stTextInput"] input{height:42px!important}
           [data-testid="stButton"] button{height:44px!important}
