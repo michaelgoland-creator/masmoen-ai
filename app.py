@@ -98,12 +98,12 @@ def login_page() -> bool:
         .brand{display:flex;align-items:center;gap:18px}.logo{width:82px;height:82px;border-radius:24px;display:grid;place-items:center;font-size:46px;background:linear-gradient(145deg,#f7b94b,#df6637);box-shadow:0 20px 42px rgba(174,88,42,.28);animation:float 3.8s ease-in-out infinite}.name{font-size:28px;font-weight:900}.kicker{font-size:12px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:#a66038;margin-top:4px}
         @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
         .title{font-size:clamp(58px,5.8vw,82px);line-height:.92;letter-spacing:-5px;margin:38px 0 18px;font-weight:900}.title span{color:#dd6638}.copy{max-width:590px;color:#77695e;font-size:17px;line-height:1.65;margin:0 0 20px}
-        .pills{display:flex;gap:9px;flex-wrap:wrap}.pill{padding:10px 13px;border:1px solid rgba(99,77,53,.12);border-radius:999px;background:rgba(255,255,255,.58);font-size:11.5px;font-weight:900;white-space:nowrap;animation:pillIn .7s both}.pill:nth-child(2){animation-delay:.12s}.pill:nth-child(3){animation-delay:.24s}@keyframes pillIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+        .pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(620px,100%);margin-top:4px}.pill{min-height:72px;padding:12px 10px;border:1px solid rgba(99,77,53,.12);border-radius:18px;background:rgba(255,255,255,.72);font-size:12px;font-weight:900;text-align:left;line-height:1.25;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 14px 32px rgba(81,58,38,.07);white-space:normal;animation:pillIn .7s both}.pill strong{display:block;font-size:13px}.pill:nth-child(2){animation-delay:.12s}.pill:nth-child(3){animation-delay:.24s}@keyframes pillIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
         @media(max-width:820px){
-          .story{height:auto;min-height:300px}.brand{justify-content:flex-start}.logo{width:72px;height:72px;font-size:40px}.name{font-size:24px}.title{font-size:48px;letter-spacing:-3px;margin:22px 0 14px}.copy{max-width:520px;font-size:14px}.pills{gap:7px}.pill{padding:8px 10px;font-size:10px}
+          .story{height:auto;min-height:300px}.brand{justify-content:flex-start}.logo{width:72px;height:72px;font-size:40px}.name{font-size:24px}.title{font-size:48px;letter-spacing:-3px;margin:22px 0 14px}.copy{max-width:520px;font-size:14px}.pills{width:100%;gap:7px}.pill{min-height:66px;font-size:10.5px}
         }
         @media(max-width:420px){
-          .story{min-height:260px}.brand{transform:scale(.92);transform-origin:left top}.title{font-size:36px;margin-top:12px}.copy{max-width:330px;font-size:12px}.pills{max-width:310px;flex-wrap:wrap}.logo{width:60px;height:60px;font-size:34px}.name{font-size:20px}
+          .story{min-height:260px}.brand{transform:scale(.92);transform-origin:left top}.title{font-size:36px;margin-top:12px}.copy{max-width:330px;font-size:12px}.pills{max-width:310px;grid-template-columns:1fr}.pill{min-height:54px;justify-content:flex-start;padding:10px 12px}.logo{width:60px;height:60px;font-size:34px}.name{font-size:20px}
         }
         @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
         </style>
@@ -111,7 +111,11 @@ def login_page() -> bool:
           <div class="brand"><div class="logo">☕</div><div><div class="name">MasMoen AI</div><div class="kicker">Premium Workspace</div></div></div>
           <h1 class="title">Kedai lebih rapi,<br><span>hasil lebih untung.</span></h1>
           <p class="copy">Kasir cepat, laporan jelas, stok terpantau, dan rekomendasi untung yang ramah untuk pemilik warung awam.</p>
-          <div class="pills"><span class="pill">⚡ Kasir super cepat</span><span class="pill">🤖 Konsultan untung</span><span class="pill">📊 Laporan otomatis</span></div>
+          <div class="pills">
+            <span class="pill"><span>⚡</span><span><strong>Kasir super cepat</strong><br>Transaksi tanpa ribet</span></span>
+            <span class="pill"><span>🤖</span><span><strong>Konsultan untung</strong><br>Harga &amp; target jelas</span></span>
+            <span class="pill"><span>📊</span><span><strong>Laporan otomatis</strong><br>Lihat untung harian</span></span>
+          </div>
         </div>
         """
         components.html(story_html, height=365, scrolling=False)
