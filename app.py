@@ -67,8 +67,23 @@ def login_page() -> bool:
         [data-testid="stTextInput"] input{height:44px!important}
         [data-testid="stButton"] button{height:46px!important}
         @media(max-height:780px){.block-container{padding-top:8px!important;padding-bottom:8px!important}[data-testid="stVerticalBlockBorderWrapper"]{padding:18px 22px!important}[data-testid="stTextInput"] input{height:42px!important}[data-testid="stButton"] button{height:44px!important}}
-        @media(max-width:1100px){[data-testid="stHorizontalBlock"]{gap:24px!important}.block-container{max-width:980px!important;padding-left:18px!important;padding-right:18px!important}}
-        @media(max-width:820px){.block-container{height:auto!important;min-height:calc(100vh - 55px)!important;padding:12px!important;align-items:flex-start!important}[data-testid="stHorizontalBlock"]{flex-direction:column!important;gap:12px!important}[data-testid="stHorizontalBlock"] [data-testid="stColumn"]{width:100%!important;min-width:0!important;flex:1 1 100%!important}[data-testid="stVerticalBlockBorderWrapper"]{max-width:none!important;padding:22px!important}}
+        @media(max-width:1100px){
+          [data-testid="stHorizontalBlock"]{gap:20px!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(1){flex:54 1 54%!important;width:54%!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2){flex:46 1 46%!important;width:46%!important;min-width:300px!important}
+          .block-container{max-width:980px!important;padding-left:18px!important;padding-right:18px!important}
+        }
+        @media(max-width:820px){
+          [data-testid="stAppViewContainer"]{overflow-y:auto!important}
+          .block-container{height:auto!important;min-height:100vh!important;padding:16px 12px 28px!important;align-items:flex-start!important;overflow-y:auto!important}
+          [data-testid="stHorizontalBlock"]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;gap:14px!important;flex-wrap:nowrap!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:none!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(1){flex:none!important;width:100%!important;max-width:100%!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2){flex:none!important;width:100%!important;max-width:100%!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(1){order:1!important}
+          [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2){order:2!important}
+          [data-testid="stVerticalBlockBorderWrapper"]{max-width:440px!important;width:100%!important;margin:0 auto!important;padding:20px!important}
+        }
         @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
         </style>
         """,
@@ -87,7 +102,12 @@ def login_page() -> bool:
         .arena{position:absolute;right:0;bottom:0;width:175px;height:112px;border-radius:22px;border:1px solid rgba(229,107,56,.12);background:rgba(255,255,255,.34);backdrop-filter:blur(8px);overflow:hidden;box-shadow:0 20px 44px rgba(174,88,42,.10)}
         .arenaTop{position:absolute;left:12px;top:9px;font-size:10px;font-weight:900;color:#a66038}.score{float:right;margin-left:52px;color:#dc6038}.cup{position:absolute;width:46px;height:46px;border:0;border-radius:16px;background:linear-gradient(145deg,#fff,#f6d89c);box-shadow:0 8px 18px rgba(120,78,38,.14);font-size:25px;cursor:pointer;transition:transform .12s}.cup:active{transform:scale(.78)}.cup.pop{animation:pop .28s ease-out}@keyframes pop{50%{transform:scale(1.25) rotate(8deg)}}
         .spark{position:absolute;pointer-events:none;font-size:13px;font-weight:900;color:#dc6038;animation:spark .7s forwards}@keyframes spark{to{transform:translateY(-28px) scale(.8);opacity:0}}
-        @media(max-width:820px){.play{height:360px}.title{font-size:38px;letter-spacing:-2px;margin-top:18px}.arena{width:170px;height:118px}.copy{max-width:350px}}
+        @media(max-width:820px){
+          .play{height:330px}.brand{justify-content:flex-start}.title{font-size:38px;letter-spacing:-2px;margin-top:16px}.arena{width:155px;height:108px;right:0;bottom:-5px}.copy{max-width:350px;font-size:12px}.pills{gap:5px}.pill{padding:6px 7px;font-size:8.5px}
+        }
+        @media(max-width:420px){
+          .play{height:300px}.brand{transform:scale(.92);transform-origin:left top}.title{font-size:34px;margin-top:8px}.copy{max-width:310px;font-size:11.5px}.pills{max-width:270px;flex-wrap:wrap}.arena{width:132px;height:92px}.logo{width:58px;height:58px;font-size:32px}.name{font-size:19px}
+        }
         @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
         </style>
         <div class="play">
