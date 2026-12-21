@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3E2723" />
+  <meta name="description" content="Aplikasi kasir dan pembukuan harian Kedai Masmoen." />
+  <title>Kedai Masmoen — Kasir & Pembukuan Harian</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF8F0',
+            coffee: '#3E2723',
+            coffeeLight: '#5D4037',
+            caramel: '#EA580C',
+            amberWarm: '#F59E0B',
+            profit: '#16A34A',
+            loss: '#DC2626',
+            gross: '#0284C7',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>
+    if (!sessionStorage.getItem('masmoen_session') && !new URLSearchParams(location.search).has('demo')) {
+      location.replace('login.html');
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ============================================
+       HERO HEADER KEDAI MASMOEN
+       ============================================ -->
+  <header class="relative overflow-hidden bg-gradient-to-br from-[#3E2723] via-[#4E342E] to-[#7C2D12] text-white shadow-lg">
+    <!-- Ikon Melayang Dekoratif -->
+    <div class="pointer-events-none select-none absolute inset-0 overflow-hidden opacity-20">
+      <span class="float-icon absolute top-4 left-[6%] text-4xl sm:text-5xl">☕</span>
+      <span class="float-icon float-icon-delay-1 absolute bottom-3 left-[24%] text-3xl sm:text-4xl">🍜</span>
+      <span class="float-icon float-icon-delay-2 absolute top-5 right-[18%] text-4xl sm:text-5xl">🧊</span>
+      <span class="float-icon float-icon-delay-3 absolute bottom-2 right-[5%] text-3xl sm:text-4xl">🍟</span>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <!-- Logo Cangkir Kopi + Uap Mengepul -->
+        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amberWarm to-caramel flex items-center justify-center shadow-lg shrink-0">
+          <!-- Uap Kopi SVG -->
+          <svg class="absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-6 overflow-visible" viewBox="0 0 40 24" fill="none">
+            <path class="steam-line" d="M10 20C8 14 12 10 10 4" stroke="#FFF8F0" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="steam-line" d="M20 20C18 14 22 10 20 3" stroke="#FFF8F0" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="steam-line" d="M30 20C28 14 32 10 30 4" stroke="#FFF8F0" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="text-3xl sm:text-4xl drop-shadow">☕</span>
+        </div>
+
+        <div>
+          <div class="flex items-center flex-wrap gap-2">
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">Kedai Masmoen</h1>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-xs font-semibold">
+              <span class="live-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+              Kasir Aktif
+            </span>
+          </div>
+          <p class="text-amber-100/90 text-xs sm:text-sm mt-0.5">
+            Aplikasi Kasir & Pembukuan Harian — Otomatis Hitung Kotor, Modal & Untung Bersih
+          </p>
+        </div>
+      </div>
+
+      <!-- Tombol Tanggal & Kontrol Animasi -->
+      <div class="flex items-center justify-between sm:justify-end gap-2.5">
+        <div class="px-3 py-1.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 text-xs sm:text-sm font-medium text-amber-50">
+          📅 <span id="headerTodayText">Memuat tanggal...</span>
+        </div>
+        <button id="toggleMotionBtn" type="button" onclick="toggleMotion()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs font-semibold border border-white/20 flex items-center gap-1.5" title="Matikan atau nyalakan animasi latar">
+          <span id="motionIcon">✨</span>
+          <span id="motionLabel">Animasi ON</span>
+        </button>
+        <button type="button" onclick="logoutMasmoen()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs font-semibold border border-white/20 flex items-center gap-1.5" title="Keluar dari aplikasi">
+          <span>👋</span><span>Keluar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       NAVIGASI UTAMA (4 TAB BESAR & JELAS)
+       ============================================ -->
+  <nav class="sticky top-0 z-30 bg-[#FFF8F0]/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-2 sm:px-6 py-2.5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <button type="button" data-tab="kasir" onclick="switchTab('kasir')" class="nav-tab-btn px-3 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 shadow-sm bg-caramel text-white">
+          <span>🛒</span> <span>Kasir (Klik Menu)</span>
+        </button>
+        <button type="button" data-tab="laporan" onclick="switchTab('laporan')" class="nav-tab-btn px-3 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-white text-coffee border border-amber-200 hover:bg-amber-50">
+          <span>📊</span> <span>Riwayat & Laporan</span>
+        </button>
+        <button type="button" data-tab="menu" onclick="switchTab('menu')" class="nav-tab-btn px-3 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-white text-coffee border border-amber-200 hover:bg-amber-50">
+          <span>📝</span> <span>Atur Menu & Harga</span>
+        </button>
+        <button type="button" data-tab="panduan" onclick="switchTab('panduan')" class="nav-tab-btn px-3 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-white text-coffee border border-amber-200 hover:bg-amber-50">
+          <span>❓</span> <span>Panduan Mudah</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       KONTEN UTAMA
+       ============================================ -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-28 lg:pb-10">
+
+    <!-- ===================== TAB 1: KASIR ===================== -->
+    <section id="tab-kasir" class="tab-panel space-y-5">
+
+      <!-- 4 Kartu Ringkasan Hari Ini -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Uang Masuk (Pendapatan Kotor) -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-sky-200 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-sky-800">Uang Masuk</span>
+            <span class="text-lg">💰</span>
+          </div>
+          <p class="text-[11px] text-sky-600/90 mt-0.5 leading-tight">Pendapatan Kotor (total bayar pembeli)</p>
+          <p id="statGross" class="font-display text-xl sm:text-2xl font-bold text-gross mt-2">Rp 0</p>
+        </div>
+
+        <!-- Total Modal & Biaya -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-amber-200 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-amber-900">Modal & Biaya</span>
+            <span class="text-lg">🧾</span>
+          </div>
+          <p class="text-[11px] text-amber-700/90 mt-0.5 leading-tight">Harga beli bahan + pengeluaran lain</p>
+          <p id="statCost" class="font-display text-xl sm:text-2xl font-bold text-caramel mt-2">Rp 0</p>
+        </div>
+
+        <!-- Untung / Rugi Bersih -->
+        <div id="statNetCard" class="bg-emerald-50/70 rounded-2xl p-3.5 sm:p-4 border-2 border-emerald-300 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-emerald-900">Untung / Rugi Bersih</span>
+            <span id="statNetBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white">UNTUNG</span>
+          </div>
+          <p class="text-[11px] text-emerald-700 mt-0.5 leading-tight">Hijau = Untung, Merah = Rugi</p>
+          <p id="statNet" class="font-display text-xl sm:text-2xl font-bold text-profit mt-2">Rp 0</p>
+        </div>
+
+        <!-- Jumlah Pembeli -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-stone-200 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-coffee">Jumlah Pembeli</span>
+            <span class="text-lg">👥</span>
+          </div>
+          <p class="text-[11px] text-stone-500 mt-0.5 leading-tight">Total transaksi tersimpan hari ini</p>
+          <p id="statCustomers" class="font-display text-xl sm:text-2xl font-bold text-coffee mt-2">0 orang</p>
+        </div>
+      </div>
+
+      <!-- Bar Perbandingan Untung vs Modal/Rugi -->
+      <div class="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold mb-2">
+          <span class="text-coffee flex items-center gap-1.5">📊 Perbandingan Modal vs Untung Bersih Hari Ini</span>
+          <span id="ratioText" class="text-stone-600">Belum ada transaksi hari ini</span>
+        </div>
+        <div class="w-full h-4 bg-stone-100 rounded-full overflow-hidden flex border border-stone-200">
+          <div id="barCost" class="h-full bg-amberWarm transition-all duration-500" style="width: 0%"></div>
+          <div id="barProfit" class="h-full bg-profit transition-all duration-500" style="width: 0%"></div>
+          <div id="barLoss" class="h-full bg-loss transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-[11px] text-stone-600 mt-2">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amberWarm"></span> Modal & Biaya</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-profit"></span> Untung Bersih</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-loss"></span> Rugi Bersih</span>
+        </div>
+      </div>
+
+      <!-- Info Ramah + Bar Kontrol Mode -->
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5">
+        <!-- Toggle Mode Keranjang vs 1-Klik -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="modeCartBtn" type="button" onclick="setKasirMode('cart')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm bg-coffee text-white">
+            🧺 Mode Keranjang Pembeli
+          </button>
+          <button id="modeInstantBtn" type="button" onclick="setKasirMode('instant')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-coffee border border-amber-300 hover:bg-amber-100">
+            ⚡ Mode 1-Klik Langsung Catat
+          </button>
+        </div>
+
+        <!-- Tombol Cepat Pengeluaran & Undo -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openExpenseModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-600 hover:bg-red-700 active:scale-95 text-white shadow-sm transition flex items-center gap-1.5">
+            <span>💸</span> <span>Catat Pengeluaran / Rugi</span>
+          </button>
+          <button id="undoBtn" type="button" onclick="undoLastAction()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-stone-100 active:scale-95 text-coffee border border-stone-300 shadow-sm transition flex items-center gap-1.5 disabled:opacity-40" disabled>
+            <span>↩️</span> <span>Batal Terakhir</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tanda Info Data Awal -->
+      <div class="text-xs text-stone-600 bg-white/80 border border-dashed border-amber-300 rounded-xl px-3.5 py-2 flex items-center justify-between flex-wrap gap-2">
+        <span>💡 <strong>Info:</strong> Daftar menu awal di bawah adalah contoh khas kedai. Anda bisa ubah nama, modal, atau harga jual kapan saja di tab <strong>Atur Menu & Harga</strong>.</span>
+        <span id="modeHintBadge" class="font-bold text-caramel">Mode aktif: Klik beberapa menu → simpan 1 pembeli</span>
+      </div>
+
+      <!-- Layout Utama Kasir: Menu di Kiri, Keranjang di Kanan (Desktop) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Kolom Daftar Menu -->
+        <div id="menuAreaWrapper" class="lg:col-span-8 space-y-4">
+          <!-- Filter Kategori & Pencarian -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              <button type="button" data-cat="all" onclick="setCategoryFilter('all')" class="cat-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-caramel text-white shadow-sm transition">
+                Semua Menu
+              </button>
+              <button type="button" data-cat="bestseller" onclick="setCategoryFilter('bestseller')" class="cat-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-coffee border border-amber-200 hover:bg-amber-50 transition">
+                ★ Terlaris
+              </button>
+              <button type="button" data-cat="Umum" onclick="setCategoryFilter('Umum')" class="cat-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-coffee border border-amber-200 hover:bg-amber-50 transition">
+                🧊 Umum
+              </button>
+              <button type="button" data-cat="Teh" onclick="setCategoryFilter('Teh')" class="cat-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-coffee border border-amber-200 hover:bg-amber-50 transition">
+                🍵 Teh
+              </button>
+            </div>
+
+            <div class="relative w-full sm:w-64">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm">🔎</span>
+              <input id="searchMenuInput" type="text" oninput="renderMenuGrid()" placeholder="Cari menu..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-amber-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-caramel/40" />
+            </div>
+            <button type="button" onclick="openCustomMenuModal()" class="shrink-0 px-3.5 py-2 rounded-xl bg-white border border-caramel text-caramel text-xs sm:text-sm font-bold hover:bg-amber-50">
+              ＋ Menu Kustom
+            </button>
+          </div>
+
+          <!-- Grid Kartu Menu Besar & Ramah Jari -->
+          <div id="menuGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+        </div>
+
+        <!-- Kolom Keranjang Pembeli (Hanya tampil di Mode Keranjang) -->
+        <aside id="cartPanel" class="lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-2xl border-2 border-amber-200 shadow-md overflow-hidden">
+          <div class="bg-gradient-to-r from-coffee to-coffeeLight text-white px-4 py-3 flex items-center justify-between">
+            <div>
+              <h2 class="font-display font-bold text-base flex items-center gap-1.5">🧺 Keranjang Pembeli</h2>
+              <p class="text-[11px] text-amber-100/90">Klik menu di samping untuk menambahkan</p>
+            </div>
+            <button type="button" onclick="clearCart()" class="text-xs px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 transition font-semibold">
+              Kosongkan
+            </button>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <!-- Daftar Item di Keranjang -->
+            <div id="cartItemsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+
+            <!-- Ringkasan Harga Keranjang -->
+            <div class="bg-cream rounded-xl p-3.5 border border-amber-200/80 space-y-1.5 text-sm">
+              <div class="flex justify-between text-stone-600">
+                <span>Total Bayar (Kotor):</span>
+                <span id="cartTotalSell" class="font-bold text-gross">Rp 0</span>
+              </div>
+              <div class="flex justify-between text-stone-600">
+                <span>Total Modal Barang:</span>
+                <span id="cartTotalCost" class="font-semibold text-caramel">Rp 0</span>
+              </div>
+              <div class="border-t border-amber-200 pt-1.5 flex justify-between items-center">
+                <span class="font-bold text-coffee">Langsung Untung:</span>
+                <span id="cartTotalProfit" class="font-display text-lg font-bold text-profit">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Kalkulator Uang Kembalian Opsional -->
+            <div class="bg-sky-50/70 rounded-xl p-3 border border-sky-200 space-y-2">
+              <fieldset>
+                <legend class="block text-xs font-bold text-sky-900 mb-1">Metode Pembayaran</legend>
+                <div class="grid grid-cols-3 gap-2">
+                  <label class="flex items-center gap-1 text-xs font-bold"><input type="radio" name="paymentMethod" value="Tunai" checked /> Tunai</label>
+                  <label class="flex items-center gap-1 text-xs font-bold"><input type="radio" name="paymentMethod" value="QRIS Statis" /> QRIS Statis</label>
+                  <label class="flex items-center gap-1 text-xs font-bold"><input type="radio" name="paymentMethod" value="QRIS Dinamis" /> QRIS Dinamis</label>
+                </div>
+              </fieldset>
+              <label for="cashPaidInput" class="block text-xs font-bold text-sky-900">
+                💵 Uang Dibayar Pembeli (Opsional)
+              </label>
+              <input id="cashPaidInput" type="number" min="0" step="500" oninput="updateChangeDisplay()" placeholder="Misal: 50000" class="w-full px-3 py-2 rounded-lg border border-sky-200 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400" />
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span class="text-sky-800">Kembalian:</span>
+                <span id="changeDisplay" class="text-sm text-coffee">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Tombol Simpan Transaksi -->
+            <button id="saveCartBtn" type="button" onclick="saveCartTransaction()" class="w-full py-3.5 px-4 rounded-xl bg-profit hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-45 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2" disabled>
+              <span>✅</span> <span>SELESAI & SIMPAN PEMBELI</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: RIWAYAT & LAPORAN ===================== -->
+    <section id="tab-laporan" class="tab-panel hidden space-y-5">
+      <!-- Bar Atas Laporan -->
+      <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center flex-wrap gap-3">
+          <div>
+            <label for="reportDateInput" class="block text-xs font-bold text-stone-500 mb-1">Pilih Tanggal Laporan</label>
+            <input id="reportDateInput" type="date" onchange="renderReportTab()" class="px-3 py-2 rounded-xl border border-amber-300 bg-cream text-sm font-bold text-coffee focus:outline-none focus:ring-2 focus:ring-caramel" />
+          </div>
+          <button type="button" onclick="setReportToday()" class="mt-5 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-xs font-bold text-coffee transition">
+            Hari Ini
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="copyReportToWhatsApp()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+            <span>📋</span> <span>Salin Laporan ke WA</span>
+          </button>
+          <button type="button" onclick="exportCSV()" class="px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+            <span>📥</span> <span>Download Excel/CSV</span>
+          </button>
+          <button type="button" onclick="loadDemoTransactions()" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+            <span>✨</span> <span>Muat Contoh Transaksi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Tanggal Terpilih -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-sky-200 shadow-sm">
+          <span class="text-xs font-bold text-sky-800">Uang Masuk (Kotor)</span>
+          <p id="repGross" class="font-display text-xl sm:text-2xl font-bold text-gross mt-1">Rp 0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+          <span class="text-xs font-bold text-amber-900">Total Modal & Biaya</span>
+          <p id="repCost" class="font-display text-xl sm:text-2xl font-bold text-caramel mt-1">Rp 0</p>
+        </div>
+        <div id="repNetCard" class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-300 shadow-sm">
+          <span class="text-xs font-bold text-emerald-900">Untung / Rugi Bersih</span>
+          <p id="repNet" class="font-display text-xl sm:text-2xl font-bold text-profit mt-1">Rp 0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+          <span class="text-xs font-bold text-coffee">Jumlah Pembeli</span>
+          <p id="repCustomers" class="font-display text-xl sm:text-2xl font-bold text-coffee mt-1">0 orang</p>
+        </div>
+      </div>
+
+      <!-- Grafik 7 Hari Terakhir (Pure CSS/SVG Animasi) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-base sm:text-lg text-coffee">📈 Grafik 7 Hari Terakhir</h2>
+            <p class="text-xs text-stone-500">Perbandingan Uang Masuk (Biru), Modal+Biaya (Oranye), dan Untung/Rugi Bersih (Hijau/Merah)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-gross"></span> Kotor</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-amberWarm"></span> Modal+Biaya</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-profit"></span> Untung</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-loss"></span> Rugi</span>
+          </div>
+        </div>
+
+        <div id="weeklyChart" class="h-56 sm:h-64 flex items-end justify-between gap-2 sm:gap-4 pt-6 pb-2 border-b border-stone-200 overflow-x-auto"></div>
+      </div>
+
+      <!-- Menu Paling Laris & Paling Untung -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200 shadow-sm">
+          <h3 class="font-display font-bold text-base text-coffee mb-3">🏆 Menu Paling Laris & Paling Untung</h3>
+          <div id="topMenusList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Daftar Pengeluaran / Biaya Tambahan -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-red-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-bold text-base text-red-800">💸 Pengeluaran & Kerugian</h3>
+            <button type="button" onclick="openExpenseModal()" class="text-xs px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold hover:bg-red-700 transition">
+              + Catat
+            </button>
+          </div>
+          <div id="expenseHistoryList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Riwayat Transaksi Pembeli -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200 shadow-sm">
+        <h3 class="font-display font-bold text-base text-coffee mb-3">🧾 Riwayat Transaksi Per Pembeli</h3>
+        <div id="transactionHistoryList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: ATUR MENU & HARGA ===================== -->
+    <section id="tab-menu" class="tab-panel hidden space-y-5">
+      <div class="bg-gradient-to-br from-violet-50 to-amber-50 rounded-2xl p-5 border-2 border-violet-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display text-lg font-bold text-coffee">🤖 Konsultan Untung MasMoen AI</h2>
+            <p class="text-xs text-stone-600">Masukkan target untung. AI hitungkan harga, porsi, biaya, dan target harian.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-violet-100 text-violet-700 text-[11px] font-bold">ANALISIS OTOMATIS</span>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label for="advisorMenu" class="block text-xs font-bold text-coffee mb-1">Menu Tujuan</label>
+            <select id="advisorMenu" onchange="renderProfitAdvisor()" class="w-full px-3 py-2.5 rounded-xl border border-violet-200 bg-white text-sm font-semibold"></select>
+          </div>
+          <div>
+            <label for="advisorProfitTarget" class="block text-xs font-bold text-coffee mb-1">Target Untung / Hari</label>
+            <input id="advisorProfitTarget" type="number" min="0" step="1000" value="100000" oninput="renderProfitAdvisor()" class="w-full px-3 py-2.5 rounded-xl border border-violet-200 bg-white text-sm font-bold" />
+          </div>
+          <div>
+            <label for="advisorMargin" class="block text-xs font-bold text-coffee mb-1">Margin Tujuan (%)</label>
+            <input id="advisorMargin" type="number" min="1" max="95" step="1" value="40" oninput="renderProfitAdvisor()" class="w-full px-3 py-2.5 rounded-xl border border-violet-200 bg-white text-sm font-bold" />
+          </div>
+          <div>
+            <label for="advisorDays" class="block text-xs font-bold text-coffee mb-1">Hari Operasi / Bulan</label>
+            <input id="advisorDays" type="number" min="1" max="31" step="1" value="30" oninput="renderProfitAdvisor()" class="w-full px-3 py-2.5 rounded-xl border border-violet-200 bg-white text-sm font-bold" />
+          </div>
+          <button type="button" onclick="renderProfitAdvisor()" class="self-end px-3 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-sm font-extrabold">Analisis Sekarang</button>
+        </div>
+        <div id="profitAdvisorResult" class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Formulir Tambah / Edit Menu -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border-2 border-amber-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 id="menuFormTitle" class="font-display font-bold text-lg text-coffee">➕ Tambah Menu Baru</h2>
+            <button id="cancelEditMenuBtn" type="button" onclick="resetMenuForm()" class="hidden text-xs font-bold text-red-600 hover:underline">
+              Batal Edit
+            </button>
+          </div>
+
+          <input type="hidden" id="editMenuId" value="" />
+
+          <div>
+            <label for="menuNameInput" class="block text-xs font-bold text-coffee mb-1">Nama Menu</label>
+            <input id="menuNameInput" type="text" placeholder="Contoh: Es Kopi Gula Aren" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
+          </div>
+
+          <div>
+            <label for="menuCategoryInput" class="block text-xs font-bold text-coffee mb-1">Kategori</label>
+            <select id="menuCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-cream text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-caramel">
+              <option value="Umum">🧊 Umum</option>
+              <option value="Teh">🍵 Teh</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="block text-xs font-bold text-coffee mb-1.5">Pilih Ikon Emoji</span>
+            <div id="emojiPicker" class="grid grid-cols-8 gap-1.5"></div>
+            <input type="hidden" id="menuEmojiInput" value="☕" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="menuCostInput" class="block text-xs font-bold text-coffee mb-1">Harga Beli / Modal (Rp)</label>
+              <input id="menuCostInput" type="number" min="0" step="100" oninput="updateMenuPreview()" placeholder="5000" class="w-full px-3 py-2.5 rounded-xl border border-amber-200 bg-cream text-sm font-bold focus:outline-none focus:ring-2 focus:ring-caramel" />
+            </div>
+            <div>
+              <label for="menuPriceInput" class="block text-xs font-bold text-coffee mb-1">Harga Jual (Rp)</label>
+              <input id="menuPriceInput" type="number" min="0" step="100" oninput="updateMenuPreview()" placeholder="12000" class="w-full px-3 py-2.5 rounded-xl border border-amber-200 bg-cream text-sm font-bold focus:outline-none focus:ring-2 focus:ring-caramel" />
+            </div>
+            <div>
+              <label for="menuStockInput" class="block text-xs font-bold text-coffee mb-1">Stok Tersedia</label>
+              <input id="menuStockInput" type="number" min="0" step="1" placeholder="25" class="w-full px-3 py-2.5 rounded-xl border border-amber-200 bg-cream text-sm font-bold focus:outline-none focus:ring-2 focus:ring-caramel" />
+            </div>
+          </div>
+
+          <!-- Pratinjau Langsung Untung / Rugi -->
+          <div id="menuPreviewBox" class="rounded-xl p-3.5 bg-emerald-50 border border-emerald-300 text-sm font-bold text-emerald-800">
+            Untung per porsi: Rp 0
+          </div>
+
+          <button type="button" onclick="saveMenuItem()" class="w-full py-3 rounded-xl bg-caramel hover:bg-orange-700 active:scale-[0.98] text-white font-extrabold text-sm shadow-md transition">
+            💾 Simpan Menu
+          </button>
+        </div>
+
+        <!-- Daftar Menu + Backup/Restore -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200 shadow-sm">
+            <h2 class="font-display font-bold text-lg text-coffee mb-3">📋 Daftar Semua Menu (<span id="menuCountBadge">0</span>)</h2>
+            <div id="manageMenuList" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Opsi Cadangkan / Pulihkan / Reset -->
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-sm text-coffee">🛡️ Simpan Cadangan Data</h3>
+              <p class="text-xs text-stone-500">Data tersimpan otomatis di browser. Anda juga bisa download file backup.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="backupDataJSON()" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+                📥 Backup JSON
+              </button>
+              <label class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition cursor-pointer">
+                📤 Pulihkan JSON
+                <input type="file" accept=".json" onchange="restoreDataJSON(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="confirmResetAllData()" class="px-3 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold transition">
+                🗑️ Reset Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: PANDUAN MUDAH ===================== -->
+    <section id="tab-panduan" class="tab-panel hidden space-y-5">
+      <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-5 sm:p-6 border border-amber-200 shadow-sm">
+        <h2 class="font-display text-2xl font-bold text-coffee">Cara Pakai Sangat Mudah (3 Langkah)</h2>
+        <p class="text-sm text-stone-600 mt-1">Dirancang khusus supaya siapa saja di Kedai Masmoen langsung bisa pakai tanpa pusing hitung manual.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+          <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-caramel text-white font-display font-bold text-lg flex items-center justify-center mb-3">1</div>
+            <h3 class="font-bold text-coffee text-base">Buka Tab Kasir</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+              Setiap ada pembeli datang, tinggal <strong>klik gambar menu</strong> yang dipesan. Di <strong>Mode Keranjang</strong>, Anda bisa klik banyak menu untuk 1 pembeli sekaligus.
+              Stok akan berkurang otomatis saat pesanan disimpan. Untuk pesanan yang belum ada di daftar, gunakan <strong>Menu Kustom</strong>.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-profit text-white font-display font-bold text-lg flex items-center justify-center mb-3">2</div>
+            <h3 class="font-bold text-coffee text-base">Simpan Transaksi</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+              Tekan tombol hijau besar <strong>SELESAI & SIMPAN PEMBELI</strong>. Angka <strong>Uang Masuk (Kotor)</strong> dan <strong>Untung Bersih</strong> langsung naik otomatis di atas!
+              Pilih <strong>Tunai, QRIS Statis, atau QRIS Dinamis</strong> sebelum menyimpan pesanan.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-red-600 text-white font-display font-bold text-lg flex items-center justify-center mb-3">3</div>
+            <h3 class="font-bold text-coffee text-base">Catat Pengeluaran</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+              Jika ada beli es batu, gas, plastik, atau gelas pecah, tekan tombol merah <strong>Catat Pengeluaran / Rugi</strong> agar hitungan untung bersih tetap akurat.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contoh Hitungan Nyata -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emerald-200 shadow-sm">
+        <h3 class="font-display text-lg font-bold text-coffee mb-3">💡 Contoh Hitungan Nyata</h3>
+        <div class="bg-cream rounded-xl p-4 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="text-4xl">🧊</span>
+            <div>
+              <p class="font-bold text-coffee text-base">1x Es Teh</p>
+              <p class="text-xs text-stone-600">Pembeli bayar Rp 3.000 — biaya dasar teh, gula, es & gelas Rp 1.492</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 text-sm font-bold flex-wrap">
+            <span class="px-3 py-1.5 rounded-lg bg-sky-100 text-sky-800">Kotor: Rp 3.000</span>
+            <span class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800">Modal: Rp 1.492</span>
+            <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800">Untung: Rp 1.508</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arti Istilah Sederhana -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-sky-200 shadow-sm">
+          <h4 class="font-bold text-sky-800 text-sm">💰 Uang Masuk (Pendapatan Kotor)</h4>
+          <p class="text-xs text-stone-600 mt-1">Semua uang yang diterima dari pembeli sebelum dikurangi harga beli bahan atau biaya apa pun.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+          <h4 class="font-bold text-amber-900 text-sm">🧾 Modal & Biaya</h4>
+          <p class="text-xs text-stone-600 mt-1">Gabungan harga beli bahan dari menu yang terjual ditambah pengeluaran harian (gas, es batu, plastik, bahan rusak).</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+          <h4 class="font-bold text-emerald-800 text-sm">✅ Untung Bersih (Warna Hijau)</h4>
+          <p class="text-xs text-stone-600 mt-1">Sisa uang yang benar-benar menjadi keuntungan Anda setelah Uang Masuk dikurangi semua Modal & Biaya.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-red-200 shadow-sm">
+          <h4 class="font-bold text-red-700 text-sm">⚠️ Rugi Bersih (Warna Merah)</h4>
+          <p class="text-xs text-stone-600 mt-1">Terjadi apabila Total Modal & Biaya lebih besar daripada Uang Masuk hari itu.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Cart Bar Khusus Layar HP -->
+  <div id="mobileStickyCart" class="lg:hidden fixed bottom-0 inset-x-0 z-40 hidden p-3 bg-white/95 backdrop-blur-md border-t-2 border-amber-300 shadow-[0_-8px_24px_rgba(0,0,0,0.12)]">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <p class="text-[11px] font-bold text-stone-500"><span id="mobileCartQty">0</span> menu dipilih</p>
+        <p id="mobileCartTotal" class="font-display text-lg font-bold text-gross leading-tight">Rp 0</p>
+      </div>
+      <button type="button" onclick="scrollToCartPanel()" class="px-5 py-3 rounded-xl bg-profit text-white font-extrabold text-sm shadow-md active:scale-95 transition">
+        Lihat Keranjang & Simpan →
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       MODAL MENU KUSTOM
+       ============================================ -->
+  <div id="customMenuModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="tab-panel bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-amber-200">
+      <div class="bg-gradient-to-r from-caramel to-amberWarm text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">✨ Tambah Menu Kustom</h3>
+        <button type="button" onclick="closeCustomMenuModal()" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p class="text-xs text-stone-500">Untuk pesanan yang belum ada di daftar, atau permintaan pelanggan khusus.</p>
+        <input id="customNameInput" type="text" placeholder="Nama pesanan" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 text-sm font-bold" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="customCostInput" type="number" min="0" step="100" placeholder="Modal (Rp)" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 text-sm font-bold" />
+          <input id="customPriceInput" type="number" min="0" step="100" placeholder="Harga (Rp)" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 text-sm font-bold" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeCustomMenuModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 text-coffee text-sm font-bold">Batal</button>
+          <button type="button" onclick="saveCustomMenu()" class="px-5 py-2.5 rounded-xl bg-caramel text-white text-sm font-extrabold">Masukkan Keranjang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       MODAL CATAT PENGELUARAN / RUGI
+  <div id="expenseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="tab-panel bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-red-200">
+      <div class="bg-red-600 text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">💸 Catat Pengeluaran / Rugi</h3>
+        <button type="button" onclick="closeExpenseModal()" class="text-white/80 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label for="expenseDescInput" class="block text-xs font-bold text-coffee mb-1">Untuk apa / Keterangan?</label>
+          <input id="expenseDescInput" type="text" placeholder="Misal: Beli es batu, gas, plastik, gelas pecah" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div>
+          <label for="expenseAmountInput" class="block text-xs font-bold text-coffee mb-1">Jumlah Uang (Rp)</label>
+          <input id="expenseAmountInput" type="number" min="100" step="500" placeholder="Misal: 10000" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="quickExpense('Beli Es Batu')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">Es Batu</button>
+          <button type="button" onclick="quickExpense('Beli Gas Elpiji')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">Gas Elpiji</button>
+          <button type="button" onclick="quickExpense('Plastik & Sedotan')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">Plastik</button>
+          <button type="button" onclick="quickExpense('Bahan Rusak / Basi')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">Bahan Basi</button>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeExpenseModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-coffee text-sm font-bold transition">
+            Batal
+          </button>
+          <button type="button" onclick="saveExpense()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold shadow transition">
+            Simpan Pengeluaran
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ============================================
+       MODAL KONFIRMASI AMAN (PENGGANTI alert/confirm)
+       ============================================ -->
+  <div id="confirmModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="tab-panel bg-white w-full max-w-sm rounded-2xl shadow-2xl p-5 border border-amber-200 space-y-4">
+      <h3 id="confirmModalTitle" class="font-display font-bold text-lg text-coffee">Konfirmasi</h3>
+      <p id="confirmModalText" class="text-sm text-stone-600"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal(false)" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-coffee text-sm font-bold">Batal</button>
+        <button id="confirmModalOkBtn" type="button" onclick="closeConfirmModal(true)" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-xs text-stone-500 py-4 border-t border-amber-200/70 bg-white/60">
+    Kedai Masmoen — Aplikasi Kasir & Pembukuan Harian Sederhana • Data tersimpan aman di perangkat ini
+  </footer>
+
+  <!-- ============================================
+       LOGIKA JAVASCRIPT LENGKAP
+       ============================================ -->
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
