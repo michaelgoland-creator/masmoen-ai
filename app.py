@@ -92,42 +92,29 @@ def login_page() -> bool:
 
     left, right = st.columns([1.08, .92], gap="large")
     with left:
-        game_html = r"""
+        story_html = r"""
         <style>
-        *{box-sizing:border-box}.play{height:365px;width:100%;position:relative;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#2f2118;overflow:hidden}
-        .brand{display:flex;align-items:center;gap:14px}.logo{width:68px;height:68px;border-radius:21px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,#f7b94b,#df6637);box-shadow:0 18px 38px rgba(174,88,42,.24);animation:float 3.8s ease-in-out infinite}.name{font-size:22px;font-weight:900}.kicker{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#a66038;margin-top:3px}
+        *{box-sizing:border-box}.story{height:365px;width:100%;position:relative;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#2f2118;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+        .brand{display:flex;align-items:center;gap:16px}.logo{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:40px;background:linear-gradient(145deg,#f7b94b,#df6637);box-shadow:0 18px 38px rgba(174,88,42,.24);animation:float 3.8s ease-in-out infinite}.name{font-size:24px;font-weight:900}.kicker{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#a66038;margin-top:3px}
         @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
-        .title{font-size:clamp(42px,4.3vw,62px);line-height:.94;letter-spacing:-3px;margin:22px 0 9px;font-weight:900}.title span{color:#dd6638}.copy{max-width:430px;color:#77695e;font-size:13px;line-height:1.55;margin:0 0 10px}
-        .pills{display:flex;gap:7px;flex-wrap:nowrap}.pill{padding:7px 9px;border:1px solid rgba(99,77,53,.12);border-radius:999px;background:rgba(255,255,255,.58);font-size:9.5px;font-weight:900;white-space:nowrap;animation:pillIn .7s both}.pill:nth-child(2){animation-delay:.12s}.pill:nth-child(3){animation-delay:.24s}@keyframes pillIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-        .arena{position:absolute;right:0;bottom:0;width:175px;height:112px;border-radius:22px;border:1px solid rgba(229,107,56,.12);background:rgba(255,255,255,.34);backdrop-filter:blur(8px);overflow:hidden;box-shadow:0 20px 44px rgba(174,88,42,.10)}
-        .arenaTop{position:absolute;left:12px;top:9px;font-size:10px;font-weight:900;color:#a66038}.score{float:right;margin-left:52px;color:#dc6038}.cup{position:absolute;width:46px;height:46px;border:0;border-radius:16px;background:linear-gradient(145deg,#fff,#f6d89c);box-shadow:0 8px 18px rgba(120,78,38,.14);font-size:25px;cursor:pointer;transition:transform .12s}.cup:active{transform:scale(.78)}.cup.pop{animation:pop .28s ease-out}@keyframes pop{50%{transform:scale(1.25) rotate(8deg)}}
-        .spark{position:absolute;pointer-events:none;font-size:13px;font-weight:900;color:#dc6038;animation:spark .7s forwards}@keyframes spark{to{transform:translateY(-28px) scale(.8);opacity:0}}
+        .title{font-size:clamp(48px,5vw,72px);line-height:.94;letter-spacing:-4px;margin:34px 0 16px;font-weight:900}.title span{color:#dd6638}.copy{max-width:520px;color:#77695e;font-size:15px;line-height:1.65;margin:0 0 18px}
+        .pills{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:9px 11px;border:1px solid rgba(99,77,53,.12);border-radius:999px;background:rgba(255,255,255,.58);font-size:10.5px;font-weight:900;white-space:nowrap;animation:pillIn .7s both}.pill:nth-child(2){animation-delay:.12s}.pill:nth-child(3){animation-delay:.24s}@keyframes pillIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
         @media(max-width:820px){
-          .play{height:330px}.brand{justify-content:flex-start}.title{font-size:38px;letter-spacing:-2px;margin-top:16px}.arena{width:155px;height:108px;right:0;bottom:-5px}.copy{max-width:350px;font-size:12px}.pills{gap:5px}.pill{padding:6px 7px;font-size:8.5px}
+          .story{height:auto;min-height:280px}.brand{justify-content:flex-start}.title{font-size:42px;letter-spacing:-2px;margin:20px 0 12px}.copy{max-width:520px;font-size:13px}.pills{gap:6px}.pill{padding:7px 9px;font-size:9px}
         }
         @media(max-width:420px){
-          .play{height:300px}.brand{transform:scale(.92);transform-origin:left top}.title{font-size:34px;margin-top:8px}.copy{max-width:310px;font-size:11.5px}.pills{max-width:270px;flex-wrap:wrap}.arena{width:132px;height:92px}.logo{width:58px;height:58px;font-size:32px}.name{font-size:19px}
+          .story{min-height:260px}.brand{transform:scale(.92);transform-origin:left top}.title{font-size:36px;margin-top:12px}.copy{max-width:330px;font-size:12px}.pills{max-width:310px;flex-wrap:wrap}.logo{width:60px;height:60px;font-size:34px}.name{font-size:20px}
         }
         @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
         </style>
-        <div class="play">
+        <div class="story">
           <div class="brand"><div class="logo">☕</div><div><div class="name">MasMoen AI</div><div class="kicker">Premium Workspace</div></div></div>
           <h1 class="title">Kedai lebih rapi,<br><span>hasil lebih untung.</span></h1>
           <p class="copy">Kasir cepat, laporan jelas, stok terpantau, dan rekomendasi untung yang ramah untuk pemilik warung awam.</p>
           <div class="pills"><span class="pill">⚡ Kasir super cepat</span><span class="pill">🤖 Konsultan untung</span><span class="pill">📊 Laporan otomatis</span></div>
-          <div class="arena" id="arena"><div class="arenaTop">Coba tangkap cangkir! <span class="score" id="score">0 ☕</span></div></div>
         </div>
-        <script>
-          const arena=document.getElementById('arena'),score=document.getElementById('score');let points=0;
-          function place(cup){const maxX=Math.max(8,arena.clientWidth-54),maxY=Math.max(42,arena.clientHeight-54);cup.style.left=(8+Math.random()*maxX)+'px';cup.style.top=(38+Math.random()*Math.max(8,maxY-38))+'px'}
-          function addCup(){const cup=document.createElement('button');cup.className='cup';cup.textContent=Math.random()>.5?'☕':'🧊';arena.appendChild(cup);place(cup);
-            cup.onclick=(event)=>{points++;score.textContent=points+' ☕';cup.classList.remove('pop');void cup.offsetWidth;cup.classList.add('pop');const r=cup.getBoundingClientRect(),a=arena.getBoundingClientRect();const spark=document.createElement('span');spark.className='spark';spark.textContent='+1 Untung';spark.style.left=(r.left-a.left+10)+'px';spark.style.top=(r.top-a.top)+'px';arena.appendChild(spark);setTimeout(()=>spark.remove(),700);place(cup)}
-            cup.onmousemove=(event)=>{if(Math.random()>.82){place(cup)}}
-          }
-          for(let i=0;i<3;i++)addCup();
-        </script>
         """
-        components.html(game_html, height=365, scrolling=False)
+        components.html(story_html, height=365, scrolling=False)
     with right:
         with st.container(border=True):
             st.markdown(
